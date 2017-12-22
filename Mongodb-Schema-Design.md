@@ -1,21 +1,31 @@
 ```yaml
+
+User:
+  _id: str
+  name: str
+  description: str
+  hash: str
+  salt: str
+
 Experiment:
   _id: str
   name: str
   isDelete: bool
   description: str
+  userId: str
 
 Attachment:
   _id: str
   file: FileObject
   content: str
   expId: str => (Experiment._id)
+  userId: str
 
 Comment: 
   _id: str
   expId: str => (Experiment._id)
   description: str
-
+  userId: str
 
 Parameter:
   _id: str
@@ -23,7 +33,8 @@ Parameter:
   value: str
   expId: str
   rawLogId: str
-
+  frequency: int
+  userId: str
 
 RawLog:
   _id: str
@@ -31,8 +42,7 @@ RawLog:
   loggerName: str
   level: enum # info/debug/critical/error/danger
   expId: str
-
-//
+  userId: str
 
 MetricIndex:
   _id: str
@@ -41,6 +51,7 @@ MetricIndex:
   metricIdList: list of str => Metric._id
   expId: str
   rawLogId: str => RawLog._id
+  userId: str
 
 Metric:
   _id: str
@@ -48,5 +59,5 @@ Metric:
   value: number
   expId: str
   mode: enum # train/validation/test
-
+  userId: str
 ```
