@@ -28,6 +28,7 @@ Parameter:
 RawLog:
   _id: str
   data: str
+  loggerName: str
   level: enum # info/debug/critical/error/danger
   expId: str
 
