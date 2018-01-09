@@ -1,6 +1,8 @@
+Parse 默认还会添加 `创建时间`， `访问限制` 等相关数据项。  
+
 ```yaml
 
-User:
+User:  # parse will handle this.
   _id: str
   name: str
   description: str
